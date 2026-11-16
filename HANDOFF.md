@@ -242,6 +242,84 @@
   performed nor un-parked. No push, visibility change, risk disposition,
   acceptance, publication, release, or other human gate changed.
 
+### PMR-142 addendum: remaining decisions
+
+| Related IDs | Result | Evidence | Validation | Repository state | Requested Project Manager action |
+| --- | --- | --- | --- | --- | --- |
+| `PMR-142`; proposed requests A, B, and C below | `information` | Pushed `PMR-142` work `e59051fe58895302b641dacd82817fa34f6d5a1b` and return `d51833db0acf010e3400d3d3883fbe810a5f1a13`; this addendum commit `SELF`, path `HANDOFF.md` | `bash ./tests/validate-agent.sh`: 293 passed, 0 failed; `bash ./tests/validate-agent.sh --agents-only`: 207 passed, 0 failed; `bash ./scripts/update-index.sh --check`: exit 0; `git diff --check`: passed; known failures: none | `main` / `origin/main`; the responsible human pushed both `PMR-142` commits, which published them, and the local remote-tracking reflog records `update by push` to `d51833d` at 2026-11-16T20:13:42Z; at `SELF`, 1 ahead and 0 behind, clean, not pushed; active session is `self` until it ends | Close `PMR-142` against the pushed commits; allocate requests for A, B, and C as written or amended, and put A to the responsible human as a decision; do not infer any decision, push, or gate |
+
+The Project Manager allocates request numbers; this component does not.
+Proposed priorities are suggestions that the responsible human may change.
+
+#### Proposed request A: private content in the public repository
+
+- **Component:** `threat-modeler`; the decision is the responsible human's.
+- **Request:** Decide how this component's `private` content relates to its
+  public `origin`. For content already published, namely
+  `models/TM-20260901-001-helium-te-poc/`,
+  `models/TM-20260904-001-helium-te-poc-fable51/`,
+  `models/TM-20260911-001-helium-te-poc-astra/`, and
+  `THREAT-MODEL-RUN-COMPARISON-20260906.md`: keep it public as it is, remove
+  it from the public tree from now on (history still serves it), or contain
+  it (private visibility, history rewrite, or cache purge, each a
+  responsible-human action). For future engagements: keep pushing packages
+  to the public `origin`, so that `private` records approval state rather
+  than confidentiality and the owner rewords its rules and intake; keep
+  packages off the public remote, for example in a separate private
+  repository; or return this repository to private. The owner then aligns
+  its instructions, profiles, skill, tests, and README with the decision.
+- **Basis:** `PMD-20261012-002` keeps the repository public and leaves
+  undecided whether private-intended content already there should stay.
+  All three packages record `Distribution: private`, and the comparison
+  records `Handling: private`; all four are in the public `origin/main`
+  history (added at `026e6c9`, `0d5bed3`, `dae994b`, and `5bf6a4b`). Their
+  evidence ledgers label 145 of 159 entries `internal` or `private` and 66
+  `not-approved` for redistribution (`TM-20260901-001`: 46 of 46 and 29;
+  `TM-20260904-001`: 65 of 67 and 3; `TM-20260911-001`: 34 of 46 and 34).
+  The skill blocks `public-candidate` promotion for such evidence, yet the
+  packages are publicly readable. The publication gate scans for
+  denylisted terms, not package distribution.
+- **Proposed priority:** `P1`. The exposure is ongoing, and the next
+  engagement's `private` package would be published by its first push. The
+  responsible human may set `P0` if any labelled item is a real disclosure.
+- **Note:** The labels are the component's own conservative classification;
+  whether the content is actually sensitive is not established here. Until
+  the decision, the responsible human may hold new engagements or package
+  pushes. No history rewrite, visibility change, or risk acceptance is
+  implied.
+
+#### Proposed request B: the paused package's delivery records
+
+- **Component:** `threat-modeler`.
+- **Request:** After A is decided, append superseding records to paused
+  `TM-20260911-001-helium-te-poc-astra` that correct its private-`origin`
+  delivery wording, without resuming the run or changing its analytical
+  baseline.
+- **Basis:** Line 26 of the package `HANDOFF.md`, line 80 of its
+  `RUN-MANIFEST.md`, and activity rows `ACTIVITY-018` and `ACTIVITY-028`
+  still describe a private backup. `PMR-142` excluded model work, and the
+  package's activity history is append-only.
+- **Proposed priority:** `P3`, after A, whose outcome may change the
+  correction's wording.
+
+#### Proposed request C: runtime check of skill loading
+
+- **Component:** `threat-modeler`; the responsible human runs the probe.
+- **Request:** In fresh `/agent threat-model-maintainer` and
+  `/agent threat-modeler` sessions, say `check publication gate` and confirm
+  that each profile, with its declared tools, actually loads the user-level
+  `beryllium-publication-gate` skill; the maintainer then runs `check`, and
+  the orchestrator only gives the command. If loading fails, the owner
+  decides between declaring the needed tool and reading the installed
+  skill file directly.
+- **Basis:** The `## Publication gate` sections assume both profiles can load
+  the skill, but neither declares a skill tool, and the Copilot CLI
+  1.0.112-0 documentation does not say whether a restricted tool list
+  allows skill loading. `AGENT-INTERFACE.md` holds that a declaration is not
+  proof of effective tool access.
+- **Proposed priority:** `P3`. Static contract tests cannot establish
+  runtime tool exposure.
+
 ## Current TM run: paused
 
 Established: the user requested an operational pause of `TM-20260911-001`
