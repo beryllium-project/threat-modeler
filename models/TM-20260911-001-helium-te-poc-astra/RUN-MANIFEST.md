@@ -77,7 +77,7 @@ and must not be confused with the excluded threat-modeler packages.
 | Comparison | Complete, post-freeze | RUN-COMPARISON.md; all fourteen baseline hashes and eleven older input hashes unchanged afterward |
 | Post-analysis follow-up | Paused by user | Await explicit resumption; no verification plan or owner request dispatched by this pause record |
 | Presentation derivatives | Complete, format-only maintenance | Seven PNGs added beside byte-identical SVGs after explicit user request; analytical run remains paused |
-| Git delivery | Complete | Separately authorized maintainer workflow reviewed the package commit and backed current `main` up to private `origin/main` under `PMR-028`; no analysis or distribution change |
+| Git delivery | Complete | Separately authorized maintainer workflow reviewed the package commit and pushed current `main` to `origin/main` under `PMR-028`; `origin` is public (`PMD-20261012-002`), and by `PMD-20261116-002` the package's content is public as it is (ACTIVITY-029); no analysis or distribution change |
 
 ## Dispatch history
 
@@ -129,6 +129,7 @@ historical Beryllium context pass while they ran.
 | ACTIVITY-026 | 2026-09-12T00:08:12Z | Threat-modeler | Added maintained optional PNG rendering/checking, generated all seven current Astra PNGs and verified existing SVGs and all fourteen blind-baseline files unchanged. | None | Format-only request, not analysis resumption; no new evidence/model/review ID allocated. Maintained tests: 186 passed, 0 failed; package completion passed with both formats. |
 | ACTIVITY-027 | 2026-09-12 | Threat-modeler | Recorded the user's subsequent commit-all/push request as unperformed due to the workflow's execution boundary. | None | No direct Git, alternate agent or helper side effect used to perform real-repository staging, commit or push. |
 | ACTIVITY-028 | 2026-09-15 | Threat-model-maintainer | Completed separately authorized repository validation, commit and private backup under PMR-028. | None | Supersedes only the current Git-delivery state in ACTIVITY-027; the run remains complete, private and paused with its analytical baseline unchanged. |
+| ACTIVITY-029 | 2026-11-24 | Component owner session | Corrected the Git-delivery wording under PMR-160: `origin` is the public repository `beryllium-project/threat-modeler` (PMD-20261012-002), and by the responsible human's decision PMD-20261116-002 this package's content is public and stays public as it is. | None | Supersedes only the private-backup wording of ACTIVITY-028 and of the Git delivery phase row, which said private `origin/main`; its validation, commit and push remain as recorded. `Distribution: private` records approval state, not confidentiality. The run remains complete and paused with its analytical baseline unchanged; no promotion record, distribution or human-gate change. |
 
 ## PNG presentation derivatives
 

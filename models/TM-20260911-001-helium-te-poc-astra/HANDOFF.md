@@ -23,9 +23,14 @@ SVG hashes were unchanged. The package remains paused and private.
 Git delivery is complete through the separately authorized maintainer workflow
 under `PMR-028`. The package commit `5bf6a4b` and subsequent coordination
 commit `f4eb272` were reviewed, maintained validation passed, and current
-`main` was backed up to private `origin/main`. This maintenance did not resume
-the run or change its private distribution, evidence, model, review, risks or
-human gates.
+`main` was pushed to `origin/main`. `origin` is the public repository
+`beryllium-project/threat-modeler`, which the responsible human kept public on
+2026-10-12 (`PMD-20261012-002`), so this package is publicly readable. By the
+responsible human's decision `PMD-20261116-002`, the package's content is
+public and stays public as it is; its `private` distribution records approval
+state, not confidentiality. This maintenance did not resume the run or change
+its distribution, evidence, model, review, risks or human gates. ACTIVITY-019
+supersedes the earlier private-backup wording.
 
 Established: `create-from-evidence` is confirmed for clean, detached Helium
 `1ab289c066b69acdd8b55c9f77055b0145be1316`, with clean Beryllium
@@ -112,8 +117,9 @@ both exact clean target states also remained unchanged. Package completion
 validation and index checking passed with the comparison present.
 The analytical run claimed no baseline-copy validator run, repository commit,
 target execution or human approval at completion. Subsequent repository
-commit and private-backup maintenance is recorded below; it is not analytical
-evidence or a human approval.
+commit and push maintenance, and the later correction of its delivery
+wording, are recorded below; neither is analytical evidence or a human
+approval.
 
 ## Activity
 
@@ -137,3 +143,4 @@ evidence or a human approval.
 | ACTIVITY-016 | 2026-09-12T00:08:12Z | Threat-modeler | Fulfilled the explicit format-only request with seven PNG derivatives, preserving all SVG and frozen analytical bytes. | None | Maintained renderer/completion checks passed; renderer regression suite reported 186 passed, 0 failed. Run remains paused/private. |
 | ACTIVITY-017 | 2026-09-12 | Threat-modeler | Recorded the separate commit-all/push request as blocked by the helper-only execution boundary. | None | No real-repository commit, staging or push attempted; no delegation or helper modification used to bypass the boundary. |
 | ACTIVITY-018 | 2026-09-15 | Threat-model-maintainer | Completed separately authorized repository validation, commit and private backup under PMR-028. | None | Supersedes only the current delivery status in ACTIVITY-017; the historical boundary observation remains true. No analysis resumed and no distribution or human gate changed. |
+| ACTIVITY-019 | 2026-11-24 | Component owner session | Corrected the delivery wording under PMR-160: `origin` is the public repository `beryllium-project/threat-modeler` (PMD-20261012-002), and by the responsible human's decision PMD-20261116-002 this package's content is public and stays public as it is. | None | Supersedes only the private-backup wording of ACTIVITY-018 and of the Overall position and Distribution and validation text, which said the PMR-028 maintenance backed `main` up to private `origin/main` and called it private-backup maintenance; its validation, commit and push remain as recorded. `Distribution: private` records approval state, not confidentiality. No analysis resumed; no promotion record, baseline, evidence, model, review, risk, distribution or human-gate change. |

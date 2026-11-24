@@ -439,6 +439,13 @@ promotion, publication approval, model approval, risk acceptance or
 resumption of the paused run; the package's `private` distribution field is
 unchanged.
 
+By the responsible human's decision `PMD-20261116-002`, the package's content
+stays public as it is, and its `private` distribution records approval state
+rather than confidentiality. Under `PMR-160`, the package's own delivery
+records now say so: `ACTIVITY-019` in its `HANDOFF.md` and `ACTIVITY-029` in
+its `RUN-MANIFEST.md` supersede their earlier private-backup wording, without
+resuming the run or changing its analytical baseline.
+
 ## Project Manager tasking return
 
 - `PMR-028`: complete as described above.
