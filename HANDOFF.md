@@ -412,6 +412,77 @@ Proposed priorities are suggestions that the responsible human may change.
   distribution change, push, visibility change, risk disposition,
   acceptance, publication, release, or other human gate changed.
 
+### PMR-160
+
+| Related IDs | Result | Evidence | Validation | Repository state | Requested Project Manager action |
+| --- | --- | --- | --- | --- | --- |
+| `PMR-160` | `completed` | Work commit `d33d5d1d4306f33922fee5d6c46a7ae62215eaf1`; return commit `SELF`; work paths `models/TM-20260911-001-helium-te-poc-astra/HANDOFF.md`, `models/TM-20260911-001-helium-te-poc-astra/RUN-MANIFEST.md`, and `HANDOFF.md` (section "Current TM run: paused"); return path `HANDOFF.md` | `bash ./scripts/validate-threat-model.sh models/TM-20260911-001-helium-te-poc-astra`: OK (complete); the same with `--baseline` against an exported copy of the package at `51764ef`: OK; all 14 `BLIND-FREEZE.md` hashes match; `bash ./tests/validate-agent.sh`: 352 passed, 0 failed; `bash ./tests/validate-agent.sh --agents-only`: 266 passed, 0 failed; `bash ./scripts/update-index.sh --check`: exit 0; the other two packages: OK (complete); `git diff --check`: passed; known failures: none | `main` / `origin/main`; at `SELF`, 5 ahead and 0 behind last-fetched `origin/main` `d51833d`, clean; `819f351`, both PMR-159 commits, and both PMR-160 commits local only, no fetch or push; active session is `self` (this human-started direct session) until it ends; no writer lock, reservation, or preflight log was taken | Verify the work and return commits, then reconcile and close `PMR-160`; do not infer resumption of the run, a push, promotion, or any human gate |
+
+- **Carry path:** The same direct session as `PMR-159`, after that
+  request's return commit `51764ef77ef9b4fb4abfb30dae0e85d8fc5e7eec`, which
+  is this request's baseline HEAD. The source reads are those recorded
+  under `PMR-159`, including the row's note that the superseding records
+  should state that `origin` is public and that the package's content is
+  public by `PMD-20261116-002`.
+- **Return commit:** `SELF`, the commit that adds this record. Its resolved
+  full ID is reported in the session's final response.
+- **Method:** The package's own precedent for its `PMR-028` delivery
+  records (`c4126b6`) replaced current-state delivery text in place and
+  appended superseding activity rows. This correction follows it: current
+  text is corrected, and the append-only activity history gains rows that
+  name what they supersede.
+- **Result detail:** In the package `HANDOFF.md`, the delivery paragraph
+  under "Overall position" (formerly line 26, "backed up to private
+  `origin/main`") now says that current `main` was pushed to `origin/main`;
+  that `origin` is the public `beryllium-project/threat-modeler`, kept
+  public on 2026-10-12 (`PMD-20261012-002`), so the package is publicly
+  readable; and that by `PMD-20261116-002` its content is public and stays
+  public as it is, with its `private` distribution recording approval
+  state, not confidentiality. The "Distribution and validation" sentence
+  that called the same maintenance "private-backup maintenance" (line 115,
+  not named in the row but the same delivery wording) now names commit and
+  push maintenance and the later correction. New `ACTIVITY-019` supersedes
+  the private-backup wording of `ACTIVITY-018` and of those two passages.
+  In `RUN-MANIFEST.md`, the "Git delivery" phase row (line 80) now says the
+  same, and new `ACTIVITY-029` supersedes the private-backup wording of
+  `ACTIVITY-028` and of that row. The component handoff's "Current TM run:
+  paused" section gains a paragraph pointing to both records.
+- **Preserved records:** Activity IDs are artifact-scoped. The row's
+  `ACTIVITY-018` is the package `HANDOFF.md` row, and its `ACTIVITY-028` is
+  the `RUN-MANIFEST.md` row; `RUN-MANIFEST.md`'s own `ACTIVITY-018` is an
+  unrelated review record. `ACTIVITY-018`, `ACTIVITY-028`, and every
+  earlier activity row in both files are byte-identical.
+- **Not resumed; baseline unchanged:** `Run state: Paused`, the next action
+  (await explicit resumption), and `Distribution: private` are unchanged.
+  No evidence, search, model, review, iteration, diagram, scope, checklist,
+  or `BLIND-FREEZE.md` file changed. No identifier other than the two
+  activity rows was allocated, and the two decisions are cited in activity
+  text, not admitted as evidence. All 14 `BLIND-FREEZE.md` hashes match
+  after the change.
+- **Validation boundary:** Baseline mode checks append-only records in the
+  package `HANDOFF.md` and `scope.md`, not `RUN-MANIFEST.md`, whose
+  unchanged rows `ACTIVITY-001` to `ACTIVITY-028` were compared separately.
+  No repository test was added: the maintained validator and the hash
+  comparison cover this records-only change. The publication gate was not
+  run, because nothing was pushed.
+- **Backup state:** `origin/main` remains
+  `d51833db0acf010e3400d3d3883fbe810a5f1a13` as last fetched. `819f351`,
+  `c9c5761`, `51764ef`, `d33d5d1`, and this return commit are local only;
+  no fetch, push, remote, branch, or tag change was performed. Pushing them
+  publishes them, which `PMD-20261116-002` allows, and remains the
+  responsible human's action through the gate.
+- **Active-session state:** This human-started session is the sole
+  component writer. It has no child or background process and is released
+  when it ends.
+- **Explicit exclusions preserved:** No other package (neither
+  `TM-20260901-001` nor `TM-20260904-001` holds delivery wording),
+  `THREAT-MODEL-RUN-COMPARISON-20260906.md`, `THREAT-MODELS.md`, rule,
+  profile, skill, template, test, script, queue, outbox, target, sibling,
+  or parent file changed. `PMR-161` is not performed. Parked `PMR-064` and
+  `PMR-117` are neither performed nor un-parked. No resumption, promotion,
+  distribution change, push, visibility change, risk disposition,
+  acceptance, publication, release, or other human gate changed.
+
 ## Current TM run: paused
 
 Established: the user requested an operational pause of `TM-20260911-001`
