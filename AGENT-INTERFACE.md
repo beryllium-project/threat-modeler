@@ -39,7 +39,7 @@ the agent's authority or override this repository's instructions.
 - resolves registered target state through maintained helpers;
 - performs deterministic material discovery;
 - presents candidate classifications and obtains the user's mode choice;
-- freezes scope and allocates a private package;
+- freezes scope and allocates a package with initial distribution `private`;
 - delegates bounded read-only work;
 - assigns stable IDs and writes the durable model and review;
 - invokes maintained rendering, indexing, and validation helpers;
@@ -190,7 +190,7 @@ copied.
 
 | Output | Location | Contract |
 | --- | --- | --- |
-| Threat-model package | `models/TM-YYYYMMDD-NNN-short-name/` | Durable, evidence-linked, private by default |
+| Threat-model package | `models/TM-YYYYMMDD-NNN-short-name/` | Durable, evidence-linked; distribution starts `private` and records approval state |
 | Current model | `models/TM-*/threat-model.md` | Normative Markdown projection |
 | Current review | `models/TM-*/review.md` | Independent review projection; not approval |
 | Iterations | `models/TM-*/iterations/` | Append-only numbered model and review records |
@@ -293,7 +293,7 @@ Research owners retain sole authority to admit a source into their corpus.
 
 ## Human gates
 
-Every package starts `private`. A responsible human, not an agent, owns:
+A responsible human, not an agent, owns:
 
 - risk acceptance and security exceptions;
 - review approval and model adoption;
@@ -302,6 +302,21 @@ Every package starts `private`. A responsible human, not an agent, owns:
 - publication and release;
 - claims of formal verification or hardware validation.
 
+Package distribution records responsible-human approval state, not
+confidentiality or repository visibility (`PMD-20261116-002`). Every package
+starts `private`, meaning that no responsible human has promoted it.
 Promotion to `internal` or `public-candidate` requires a complete structured
 `HUMAN-PROMOTION-NNN` record and maintained validation. A
 `public-candidate` package is not published or approved for release.
+
+Because `origin` is public, packages of any distribution may be pushed to
+it, and the push publishes them. Each push still passes the publication gate
+and needs the responsible human's explicit same-turn confirmation. A push
+neither requires nor implies promotion and changes no distribution field.
+`PMD-20261116-002` is not a `HUMAN-PROMOTION-NNN` record and is never
+transcribed into one. Evidence `Sensitivity` and `Redistribution` labels keep
+their meaning; publishing a package does not approve redistributing the
+evidence it cites. The `Handling: private` label of
+`THREAT-MODEL-RUN-COMPARISON-20260906.md` likewise records approval state.
+Packages and the comparison already in `origin` stay public as they are,
+with their labels unchanged.

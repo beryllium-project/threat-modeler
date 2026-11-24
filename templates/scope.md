@@ -40,4 +40,4 @@ Latest review iteration: `REVIEW-ITERATION-001`
 
 | Activity ID | Date | Actor | Action | Evidence IDs | Notes |
 | --- | --- | --- | --- | --- | --- |
-| ACTIVITY-001 | @@CREATED@@ | Threat-modeler | Allocated a private draft package. | None | No substantive analysis has started. |
+| ACTIVITY-001 | @@CREATED@@ | Threat-modeler | Allocated a draft package with initial distribution `private`. | None | No substantive analysis has started. |

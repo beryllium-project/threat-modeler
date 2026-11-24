@@ -1,6 +1,6 @@
 ---
 name: beryllium-threat-modeling
-description: Run a guided, evidence-led threat-model discovery, review, or creation workflow for an exact registered Beryllium snapshot and produce a durable private TM package.
+description: Run a guided, evidence-led threat-model discovery, review, or creation workflow for an exact registered Beryllium snapshot and produce a durable TM package.
 user-invocable: false
 ---
 
@@ -111,7 +111,11 @@ Use `ask_user` for unresolved items, one focused question at a time:
 8. **Public research:** permitted or denied. Public research is only for
    recorded local gaps.
 9. **Intended distribution:** remain `private`, request `internal`, or request
-   `public-candidate`. Every new package still starts `private`.
+   `public-candidate`. Every new package still starts `private`. Explain that
+   distribution records approval state, not confidentiality: this
+   repository's `origin` is public, so a gated push that the responsible human
+   confirms publishes the package whatever its distribution
+   (`PMD-20261116-002`).
 
 ### Exact target-state rule
 
@@ -220,6 +224,7 @@ Local evidence tiers:
 Public research:
 Initial distribution: private
 Intended post-analysis distribution:
+Publication: public origin; a gated, human-confirmed push publishes the package
 Write boundary: threat-modeler repository only
 Execution boundary: no target execution; maintained helper allowlist only
 Expected package: models/TM-YYYYMMDD-NNN-short-name/
@@ -234,7 +239,7 @@ If target state, selected model, boundary, lifecycle, objectives, included
 surfaces, exclusions, depth, public-research permission, or intended
 distribution changes, invalidate confirmation and reconfirm the whole block.
 
-## Phase 4: private package allocation
+## Phase 4: package allocation
 
 Immediately after confirmation, allocate:
 
@@ -587,8 +592,11 @@ redistribution, and related evidence IDs. Never imply unread contents.
 
 ## Publication and human-decision gate
 
-Every package starts and remains `private`. Intended distribution does not
-change package distribution.
+Package distribution records responsible-human approval state, not
+confidentiality or repository visibility (`PMD-20261116-002`). Every package
+starts `private`, meaning that no responsible human has promoted it, and
+stays `private` until promoted. Intended distribution does not change
+package distribution.
 
 Promotion to `internal` or `public-candidate` requires:
 
@@ -605,6 +613,15 @@ Promotion to `public-candidate` is blocked by evidence with sensitivity
 `internal`, `private`, or `restricted`, or redistribution `not-approved` or
 `unknown`. `public-candidate` is not publication, licensing, sign-off, or
 release approval.
+
+Because `origin` is public, packages of any distribution may be pushed to
+it, and the push publishes them. The orchestrator never pushes; each push
+passes the publication gate and needs the responsible human's explicit
+same-turn confirmation. A push neither requires nor implies promotion and
+changes no distribution field. `PMD-20261116-002` is not a
+`HUMAN-PROMOTION-NNN` record and is never transcribed into one. Evidence
+`Sensitivity` and `Redistribution` labels keep their meaning; publishing a
+package does not approve redistributing the evidence it cites.
 
 Risk acceptance and security exceptions require separate responsible-human
 records outside the agent's authority. Never represent an open, mitigated, or

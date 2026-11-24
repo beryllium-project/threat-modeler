@@ -80,6 +80,18 @@ You are that agent here: run both commands yourself, from this repository's
 root and for this repository only; they are admitted among your allowed
 commands.
 
+## Package distribution
+
+Package distribution records responsible-human approval state, not
+confidentiality or repository visibility (`PMD-20261116-002`). A push
+authorized under the contract below may therefore carry threat-model
+packages of any distribution, and it publishes them; the `Handling: private`
+label of `THREAT-MODEL-RUN-COMPARISON-20260906.md` likewise records approval
+state. A push neither requires nor implies promotion and changes no
+distribution field, and you still never promote a package. Evidence
+`Sensitivity` and `Redistribution` labels keep their meaning; publishing a
+package does not approve redistributing the evidence it cites.
+
 ## Commit and push contract
 
 Read-only Git inspection is always permitted inside this repository.

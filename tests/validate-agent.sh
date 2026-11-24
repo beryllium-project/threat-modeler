@@ -559,6 +559,86 @@ refute_pattern "$owner" 'publication-gate'
 require_flat_text "$repository_root/README.md" \
     '`check publication gate` loads the user-level `beryllium-publication-gate` skill'
 
+# PMR-159 (PMD-20261116-002): package distribution and the run comparison's
+# handling label record approval state, not confidentiality; a gated,
+# human-confirmed push to the public origin publishes without promoting.
+distribution_skill=$repository_root/.github/skills/beryllium-threat-modeling/SKILL.md
+distribution_checklist=$repository_root/templates/publication-checklist.md
+for document in \
+    "$repository_root/.github/copilot-instructions.md" \
+    "$repository_root/AGENT-INTERFACE.md" \
+    "$repository_root/README.md" \
+    "$distribution_skill" \
+    "$orchestrator" \
+    "$maintainer"; do
+    require_flat_text "$document" \
+        'Package distribution records responsible-human approval state, not confidentiality or repository visibility (`PMD-20261116-002`).'
+    require_flat_text "$document" \
+        'Evidence `Sensitivity` and `Redistribution` labels keep their meaning'
+done
+for document in \
+    "$repository_root/.github/copilot-instructions.md" \
+    "$repository_root/AGENT-INTERFACE.md" \
+    "$repository_root/README.md" \
+    "$distribution_skill"; do
+    for phrase in \
+        'Every package starts `private`, meaning that no responsible human has promoted it' \
+        'Because `origin` is public, packages of any distribution may be pushed to it, and the push publishes them.' \
+        "passes the publication gate and needs the responsible human's explicit same-turn confirmation" \
+        'A push neither requires nor implies promotion and changes no distribution field.'; do
+        require_flat_text "$document" "$phrase"
+    done
+done
+for document in \
+    "$repository_root/.github/copilot-instructions.md" \
+    "$repository_root/AGENT-INTERFACE.md" \
+    "$distribution_skill"; do
+    require_flat_text "$document" \
+        '`PMD-20261116-002` is not a `HUMAN-PROMOTION-NNN` record and is never transcribed into one.'
+    require_flat_text "$document" \
+        'publishing a package does not approve redistributing the evidence it cites'
+done
+for document in \
+    "$repository_root/.github/copilot-instructions.md" \
+    "$repository_root/AGENT-INTERFACE.md" \
+    "$repository_root/README.md" \
+    "$maintainer"; do
+    require_flat_text "$document" \
+        '`Handling: private` label of `THREAT-MODEL-RUN-COMPARISON-20260906.md` likewise records approval state'
+done
+require_flat_text "$distribution_skill" \
+    'Explain that distribution records approval state, not confidentiality'
+require_text "$distribution_skill" \
+    'Publication: public origin; a gated, human-confirmed push publishes the package'
+require_flat_text "$orchestrator" \
+    'explain that distribution records approval state, not confidentiality'
+require_flat_text "$orchestrator" \
+    'A push to the public `origin`, which you never perform, publishes a package of any distribution without promoting it'
+require_pattern "$maintainer" '^## Package distribution$'
+require_flat_text "$maintainer" \
+    'may therefore carry threat-model packages of any distribution, and it publishes them'
+require_flat_text "$maintainer" 'you still never promote a package'
+require_flat_text "$distribution_checklist" \
+    'Distribution records responsible-human approval state, not confidentiality (`PMD-20261116-002`).'
+require_flat_text "$distribution_checklist" \
+    'A push to the public `origin` publishes the package without promoting it.'
+refute_flat_text "$repository_root/README.md" 'Broader distribution requires'
+refute_flat_text "$repository_root/AGENT-INTERFACE.md" \
+    'Durable, evidence-linked, private by default'
+refute_flat_text "$distribution_skill" 'Every package starts and remains `private`.'
+refute_flat_text "$orchestrator" 'begins and remains private unless'
+refute_flat_text "$distribution_checklist" 'The package remains private unless'
+refute_flat_text "$repository_root/templates/scope.md" 'a private draft package'
+for document in \
+    "$repository_root/.github/copilot-instructions.md" \
+    "$repository_root/AGENT-INTERFACE.md" \
+    "$distribution_skill"; do
+    refute_flat_text "$document" 'private package'
+done
+refute_flat_text "$repository_root/README.md" 'allocates a private'
+refute_flat_text "$distribution_skill" 'durable private TM package'
+refute_flat_text "$orchestrator" 'private, validated TM package'
+
 if $agents_only; then
     finish
 fi

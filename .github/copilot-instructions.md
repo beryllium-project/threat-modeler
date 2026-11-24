@@ -154,7 +154,8 @@ Every threat-modeling engagement must:
    `Review and draft successor`, `Create from evidence`, `Edit scope`, or
    `Cancel`;
 6. present and confirm the complete `EFFECTIVE THREAT-MODEL SCOPE`;
-7. allocate a private package only after confirmation.
+7. allocate a package, with initial distribution `private`, only after
+   confirmation.
 
 Never include a dirty worktree by assumption. Never silently select an
 authoritative model, widen scope, or treat the newest-looking document as
@@ -225,10 +226,24 @@ Preserve exact component wording and boundaries:
 - Selected Helium C properties may be described as machine-checked by CBMC
   only within their stated source, property, and tool boundary.
 
-Every package starts `private`. Promotion to `internal` or
-`public-candidate` requires a complete responsible-human
-`HUMAN-PROMOTION-NNN` record and successful maintained validation.
-`public-candidate` is not publication.
+Package distribution records responsible-human approval state, not
+confidentiality or repository visibility (`PMD-20261116-002`). Every package
+starts `private`, meaning that no responsible human has promoted it.
+Promotion to `internal` or `public-candidate` requires a complete
+responsible-human `HUMAN-PROMOTION-NNN` record and successful maintained
+validation. `public-candidate` is not publication.
+
+Because `origin` is public, packages of any distribution may be pushed to
+it, and the push publishes them. Each push still passes the publication gate
+and needs the responsible human's explicit same-turn confirmation. A push
+neither requires nor implies promotion and changes no distribution field.
+`PMD-20261116-002` is not a `HUMAN-PROMOTION-NNN` record and is never
+transcribed into one. Evidence `Sensitivity` and `Redistribution` labels keep
+their meaning; publishing a package does not approve redistributing the
+evidence it cites. The `Handling: private` label of
+`THREAT-MODEL-RUN-COMPARISON-20260906.md` likewise records approval state.
+Packages and the comparison already in `origin` stay public as they are,
+with their labels unchanged.
 
 The agent never grants or infers risk acceptance, exception approval, review
 approval, acceptance, sign-off, licensing, publication, release, formal

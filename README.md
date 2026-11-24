@@ -27,9 +27,10 @@ user to choose one of three modes:
 - create a model from design and assurance evidence.
 
 It then freezes an exact clean revision or explicitly approved named dirty
-state, allocates a private `TM-YYYYMMDD-NNN` package using UTC, applies the
-Beryllium hybrid threat-modeling method, obtains an independent write-disabled
-model review, renders diagrams, and records a restartable handoff.
+state, allocates a `TM-YYYYMMDD-NNN` package using UTC with initial
+distribution `private`, applies the Beryllium hybrid threat-modeling method,
+obtains an independent write-disabled model review, renders diagrams, and
+records a restartable handoff.
 
 ## Safety boundary
 
@@ -142,10 +143,20 @@ SVG and optional PNG are generated. Current projections identify the latest
 append-only model and review iterations. Evidence and activity corrections
 append superseding records rather than rewriting history.
 
-Every package starts `private`. Broader distribution requires a complete
-responsible-human `HUMAN-PROMOTION-NNN` record. The agent never grants risk
-acceptance, exception approval, review approval, acceptance, sign-off,
-licensing, publication, release, formal verification, or hardware validation.
+Package distribution records responsible-human approval state, not
+confidentiality or repository visibility (`PMD-20261116-002`). Every package
+starts `private`, meaning that no responsible human has promoted it;
+promotion to `internal` or `public-candidate` requires a complete
+responsible-human `HUMAN-PROMOTION-NNN` record. Because `origin` is public,
+packages of any distribution may be pushed to it, and the push publishes
+them. Each push still passes the publication gate and needs the responsible
+human's explicit same-turn confirmation. A push neither requires nor implies
+promotion and changes no distribution field. Evidence `Sensitivity` and
+`Redistribution` labels keep their meaning, and the `Handling: private` label
+of `THREAT-MODEL-RUN-COMPARISON-20260906.md` likewise records approval state.
+The agent never grants risk acceptance, exception approval, review approval,
+acceptance, sign-off, licensing, publication, release, formal verification,
+or hardware validation.
 
 ### PNG diagram derivatives
 
