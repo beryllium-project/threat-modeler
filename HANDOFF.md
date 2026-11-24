@@ -1,6 +1,6 @@
 # Threat-modeler handoff
 
-**Last updated:** 2026-11-16
+**Last updated:** 2026-11-24
 
 ## Project Manager return
 
@@ -319,6 +319,98 @@ Proposed priorities are suggestions that the responsible human may change.
   proof of effective tool access.
 - **Proposed priority:** `P3`. Static contract tests cannot establish
   runtime tool exposure.
+
+### PMR-159
+
+| Related IDs | Result | Evidence | Validation | Repository state | Requested Project Manager action |
+| --- | --- | --- | --- | --- | --- |
+| `PMR-159` | `completed` | Work commit `c9c5761594f9d63613b8babe72620335ae587b5c`; return commit `SELF`; work paths `.github/agents/threat-model-maintainer.agent.md`, `.github/agents/threat-modeler.agent.md`, `.github/copilot-instructions.md`, `.github/skills/beryllium-threat-modeling/SKILL.md`, `AGENT-INTERFACE.md`, `README.md`, `templates/publication-checklist.md`, `templates/scope.md`, and `tests/validate-agent.sh`; return path `HANDOFF.md` | `bash ./tests/validate-agent.sh --agents-only`: 266 passed, 0 failed; `bash ./tests/validate-agent.sh`: 352 passed, 0 failed; `bash ./scripts/update-index.sh --check`: exit 0; `bash ./scripts/validate-threat-model.sh` on each of the three packages: OK (complete); `git diff --check`: passed; the 59 new checks all fail against the unchanged `819f351` tree (207 passed, 59 failed); known failures: none | `main` / `origin/main`; at `SELF`, 3 ahead and 0 behind last-fetched `origin/main` `d51833d`, clean; `819f351` and both PMR-159 commits local only, no fetch or push; active session is `self` (this human-started direct session) until it ends; no writer lock, reservation, or preflight log was taken | Verify the work and return commits, then reconcile and close `PMR-159`; do not infer a push, promotion, or any human gate |
+
+- **Carry path:** Direct ordinary component session, started by the
+  responsible human with a prompt to carry `PMR-159` then `PMR-160` per
+  `workspace://project-manager/outbox/OWNER-RUNBOOK.md` ("P2 PMR-159 and
+  P3 PMR-160: threat-modeler public-content alignment"), validate locally,
+  record the return here, run no sibling command, and not push. No hidden
+  owner was dispatched. The session reports model `claude-opus-5.5`, and its
+  own process command line pins `--reasoning-effort max` and
+  `--context long_context`.
+- **Source:** The `open` / `P2` `PMR-159` row and the `open` / `P3`
+  `PMR-160` row in `workspace://project-manager/outbox/component-requests.md`
+  and the decision
+  `workspace://project-manager/records/decisions/PMD-20261116-002-threat-model-content-public.md`
+  were read on 2026-11-24 (UTC), with the runbook,
+  `workspace://project-manager/templates/owner-return.md`, and
+  `PMD-20261012-002`. Reads used file viewers and read-only `ls`, `grep`,
+  and `wc`; no parent or sibling script, Git command, or other executable
+  was run. No dispatch packet, Project Manager commit, request blob, or
+  tasking SOT SHA-256 was bound.
+- **Baseline HEAD:** `819f3515e705a09877bff4f994980379f5eea481` on clean
+  `main`, 1 ahead and 0 behind last-fetched `origin/main`
+  `d51833db0acf010e3400d3d3883fbe810a5f1a13`, with no Git lock, stash, or
+  additional worktree, matching the state `PMD-20261116-002` records.
+- **Return commit:** `SELF`, the commit that adds this record. Its resolved
+  full ID is reported in the session's final response.
+- **Result detail:** The instructions, `AGENT-INTERFACE.md`, `README.md`,
+  the skill, and the orchestrator and maintainer profiles now state that
+  package distribution records responsible-human approval state, not
+  confidentiality or repository visibility (`PMD-20261116-002`), and that
+  every package starts `private`, meaning that no responsible human has
+  promoted it. Promotion to `internal` or `public-candidate` still requires
+  a complete `HUMAN-PROMOTION-NNN` record and maintained validation. Because
+  `origin` is public, packages of any distribution may be pushed to it, and
+  the push publishes them; each push passes the publication gate and needs
+  the responsible human's explicit same-turn confirmation. A push neither
+  requires nor implies promotion and changes no distribution field. Evidence
+  `Sensitivity` and `Redistribution` labels keep their meaning, and
+  publishing a package does not approve redistributing the evidence it
+  cites. The comparison's `Handling: private` label likewise records
+  approval state, and content already in `origin` stays public as it is.
+  `README.md` no longer says that broader distribution requires a promotion
+  record, and "private package" wording now names the initial distribution
+  `private`.
+- **Intake:** Skill intake item 9 and orchestrator intake item 8 now tell
+  the user that distribution records approval state, not confidentiality,
+  because a gated, human-confirmed push to the public `origin` publishes a
+  package whatever its distribution. The `EFFECTIVE THREAT-MODEL SCOPE`
+  block gains a `Publication:` line saying the same.
+- **Promotion records:** Under this component's promotion rules,
+  `PMD-20261116-002` is the basis for publishing packages, not a promotion:
+  it is not a `HUMAN-PROMOTION-NNN` record, is never transcribed into one,
+  and changes no distribution field. The three published packages keep
+  `Distribution: private` and their empty promotion records, and the
+  comparison keeps `Handling: private`. The validator's promotion checks are
+  unchanged. For future packages only, the checklist template says that
+  distribution records approval state and that a push publishes without
+  promoting, and the scope template's first activity row says the draft is
+  allocated with initial distribution `private`.
+- **Contract test:** `tests/validate-agent.sh` gains 59 `--agents-only`
+  checks for the statements above, the intake wording, the maintainer's new
+  `## Package distribution` section, the two templates, and the removal of
+  the superseded wording. All 59 fail against the unchanged tree.
+- **Unchanged:** The shared `## Publication gate` sections are unchanged.
+  The hidden-owner and specialist profiles, scripts, validator, generated
+  index, and every `models/` file are unchanged.
+- **Validation boundary:** The suites read synthetic fixtures; the three
+  package validations read the real packages read-only. The publication
+  gate was not run, because nothing was pushed.
+- **Backup state:** `origin/main` remains
+  `d51833db0acf010e3400d3d3883fbe810a5f1a13` as last fetched. `819f351` and
+  both PMR-159 commits are local only; no fetch, push, remote, branch, or
+  tag change was performed. Pushing them publishes them, which
+  `PMD-20261116-002` allows, and remains the responsible human's action
+  through the gate.
+- **Active-session state:** This human-started session is the sole
+  component writer. A local process check at its start found no other
+  Copilot process working in this repository and no Git lock. It has no
+  child or background process, continues with `PMR-160`, and is released
+  when it ends.
+- **Explicit exclusions preserved:** No `models/TM-*` package,
+  `THREAT-MODEL-RUN-COMPARISON-20260906.md`, `THREAT-MODELS.md`, script,
+  queue, outbox, target, sibling, or parent file changed. `PMR-160` is
+  carried in its own commits; `PMR-161` is not performed. Parked `PMR-064`
+  and `PMR-117` are neither performed nor un-parked. No promotion,
+  distribution change, push, visibility change, risk disposition,
+  acceptance, publication, release, or other human gate changed.
 
 ## Current TM run: paused
 
