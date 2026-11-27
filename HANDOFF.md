@@ -1,6 +1,6 @@
 # Threat-modeler handoff
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-27
 
 ## Project Manager return
 
@@ -482,6 +482,173 @@ Proposed priorities are suggestions that the responsible human may change.
   `PMR-117` are neither performed nor un-parked. No resumption, promotion,
   distribution change, push, visibility change, risk disposition,
   acceptance, publication, release, or other human gate changed.
+
+### PMR-064
+
+| Related IDs | Result | Evidence | Validation | Repository state | Requested Project Manager action |
+| --- | --- | --- | --- | --- | --- |
+| `PMR-064` | `completed` | Work commit `a68bfe29761f8ed16b491fe8b4b987b4f503d8c8`; return commit `SELF`; work paths `.github/agents/threat-model-maintainer.agent.md`, `.github/agents/threat-modeler.agent.md`, `.github/copilot-instructions.md`, `.github/skills/beryllium-threat-modeling/SKILL.md`, `AGENT-INTERFACE.md`, `README.md`, and `tests/validate-agent.sh`; return path `HANDOFF.md` | At the work commit: `bash ./tests/validate-agent.sh --agents-only`: 337 passed, 0 failed; `git diff --check`: passed; the same suite over an export of the unchanged `21d8cc2` tree: 278 passed, 59 failed (every positive new check fails; the 12 that pass are guard refutations); known failures: none | `main` / `origin/main`; at `SELF`, 3 ahead and 0 behind last-fetched `origin/main` `21d8cc2`, clean; all three session commits local only, no fetch or push; active session is `self` (this Project Manager-started unattended session) until it ends; reservation held by the launcher and released when it exits | Verify the work and return commits, then reconcile and close `PMR-064`; do not infer a push or any human gate |
+
+- **Result detail:** A new `## Project Manager startup discovery` section in
+  `.github/copilot-instructions.md`, `AGENT-INTERFACE.md`, and both
+  user-facing profiles maps `check Project Manager tasking` and its obvious
+  case, singular, and plural variants to exactly
+  `bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .`,
+  run from the registered logical workspace entry (`PMD-20260915-008`). It
+  is the sole permitted sibling command: read-only startup discovery outside
+  any threat-model package, not target execution, needing no scope
+  confirmation, and starting no engagement. No other form, mode, or argument
+  of the resolver, and no other Project Manager or sibling script, is
+  admitted. Its validated output is discovery, not authorization: every row
+  is presented with its `Assigned to` value, the human chooses among several
+  open rows, maintenance goes to the maintainer and engagements to the
+  orchestrator under their own gates, a request alone never resumes a paused
+  run, and the maintainer's Git writes still need explicit authorization. An
+  absent resolver or failed validation stops with a relaunch-or-repair
+  instruction, and session-history, task/todo-database, background-agent,
+  prior-chat, and memory fallbacks are forbidden.
+- **Execution boundaries:** The instructions, interface, both profiles, the
+  skill's non-negotiable boundaries, and `README.md` admit the resolver as
+  the single sibling-command exception. It is not added to the orchestrator's
+  maintained-helper allowlist, which is unchanged.
+- **Scope choice:** The repository instructions also govern ordinary
+  sessions, so the mapping names an ordinary session in this repository
+  beside both profiles, as `PMD-20260915-008` requires for every owner
+  context and as `PMR-117`'s basis expects of
+  `.github/copilot-instructions.md`. The hidden owner and the write-disabled
+  specialists never run the resolver; their profiles are unchanged.
+- **Contract test:** `tests/validate-agent.sh` gains 71 `--agents-only`
+  checks: the section and exact command in four documents; the
+  no-other-form, discovery-not-authorization, stop-and-relaunch, and
+  no-fallback wording; the boundary exceptions in each document; and
+  refutations of any `PM_TASKING_*` form, of an allowlist bullet for the
+  resolver, and of any resolver mention in the hidden-owner and specialist
+  profiles.
+
+### PMR-117
+
+| Related IDs | Result | Evidence | Validation | Repository state | Requested Project Manager action |
+| --- | --- | --- | --- | --- | --- |
+| `PMR-117` | `completed` | Work commit `aa173c72a3f700c5e04e92f4abc38fc8e71b98ba`; return commit `SELF`; work paths `.github/agents/threat-model-maintainer.agent.md`, `.github/agents/threat-modeler.agent.md`, `.github/copilot-instructions.md`, `.github/skills/beryllium-threat-modeling/SKILL.md`, `AGENT-INTERFACE.md`, `README.md`, and `tests/validate-agent.sh`; return path `HANDOFF.md` | At the work commit: `bash ./tests/validate-agent.sh --agents-only`: 406 passed, 0 failed; `git diff --check`: passed; the same suite over an export of the `PMR-064` tree `a68bfe2`: 340 passed, 66 failed (every tree-dependent new check fails; the 3 that pass are the unchanged-owner guard and two helper fixtures); known failures: none | `main` / `origin/main`; at `SELF`, 3 ahead and 0 behind last-fetched `origin/main` `21d8cc2`, clean; all three session commits local only, no fetch or push; active session is `self` (this Project Manager-started unattended session) until it ends; reservation held by the launcher and released when it exits | Verify the work and return commits, then reconcile and close `PMR-117`; do not infer a push or any human gate |
+
+- **Result detail:** A new `## Workspace startup anchor` section, placed
+  before `## Project Manager startup discovery` in
+  `.github/copilot-instructions.md`, `AGENT-INTERFACE.md`, and both
+  user-facing profiles, makes an ordinary session, the orchestrator, and the
+  maintainer read the current `workspace://SOT.md` at session start, before
+  resolving any target, sibling, workspace, or component path or running
+  Project Manager tasking discovery (`PMD-20260929-003`). They hash it with
+  the existing maintained
+  `bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md`, which
+  rejects a non-regular or symlinked anchor, and compare the digest with the
+  `Global startup/status SHA-256` pinned in
+  `workspace://project-manager/outbox/tasking/threat-modeler.md`. An absent
+  or unreadable anchor, a failed helper, an unavailable view or digest, or a
+  mismatch stops startup until the Project Manager regenerates its views,
+  and no remembered, cached, or inferred root, path, or status may
+  substitute. The check is not tasking discovery and never presents or acts
+  on the view's rows.
+- **Preserved resolver contract:** Every `## Project Manager startup
+  discovery` section now begins "Complete `## Workspace startup anchor`
+  first." The exact resolver, its sole-sibling-command admission, and its
+  no-fallback rule are otherwise unchanged, and the resolver independently
+  fails closed on the same anchor. No executable was newly admitted: the
+  hash helper is already on the orchestrator's allowlist and is a
+  repository-local maintained script for the maintainer.
+- **Other surfaces:** The orchestrator's guided intake resolves targets only
+  after the check passes, the skill's Phase 1 carries the same precondition,
+  the interface's Inputs table gains a `Global startup anchor` row, and
+  `README.md` summarizes the procedure. The hidden owner already reads the
+  current anchor and compares its packet's SOT SHA-256 with the generated
+  view, so its profile is unchanged. `PMR-117` names only the two user-facing
+  profiles, so the specialist profiles are unchanged; specialists work only
+  inside a scope that the orchestrator freezes after the check.
+- **Contract test:** 69 `--agents-only` checks: the section, helper command,
+  procedure, and stop wording in four documents; heading order (the anchor
+  before tasking in all four, and before guided intake in the orchestrator);
+  the intake, skill, interface-row, and README statements; the unchanged
+  owner SOT binding; and two fixtures proving that the order helper rejects
+  reversed and missing headings.
+
+### PMR-064 and PMR-117 session
+
+- **Carry path:** The Project Manager started this ordinary session
+  unattended under its standing automation `PMD-20261127-001`, with
+  `owner-auto.sh run threat-modeler PMR-064 PMR-117`, push-blocked by deny
+  rules and at the Git level. Its process command line pins model
+  `claude-opus-5.5`, reasoning effort `max`, and context `long_context`. No
+  human was present or asked anything, no hidden owner was dispatched, and
+  no sub-agent was used.
+- **Source:** Packet
+  `workspace://project-manager/scratch/owner-auto/20261127T013530Z-threat-modeler-PMR-064-PMR-117.ZhHsfK/packet.md`,
+  SHA-256
+  `c0bf4ce3f83e1033f2d595de4570cdfb990f16c16624bd5636641454e7fdd20e`;
+  Project Manager commit `6799a68611b7843acf463a49d495be923d8466c6`; request
+  blob `0b48ebd7bf55d7576acffe911f0d3904c322bbb6`; bound SOT SHA-256
+  `2230cb0758e09deb20a104d8091555cce9cf2267f31de84f4ff105bbb3dd070a`.
+- **Baseline HEAD:** `21d8cc2eb265ea2a7194d2ba48dbe5f46fe91b49` on clean
+  `main`, 0 ahead and 0 behind `origin/main`, with no Git lock, stash, or
+  additional worktree. `pwd` and `pwd -P` both gave the repository root, a
+  direct checkout. The only processes working in this repository were this
+  session's own launcher-started Copilot process tree.
+- **Tasking check:** The instructions in force at the start admitted no
+  sibling script, so, as the packet directs, read-only file tools compared
+  `workspace://project-manager/outbox/tasking/threat-modeler.md` with the
+  packet. Commit, blob, SOT digest, and every field of both rows matched
+  exactly; both rows are `open` / `P4` / `threat-modeler` in
+  `workspace://project-manager/outbox/component-requests.md`, whose
+  working-tree Git blob hash equals the bound blob; and the current
+  anchor's SHA-256, from `sha256sum` and from
+  `bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md`, equals
+  the bound digest.
+- **Resolver use:** The resolver was not run in this session, before or
+  after the work commits. A later packet for this component can name the
+  admitted logical-entry form; the absolute form with `PM_TASKING_ROOT` and
+  `PM_TASKING_WORKSPACE` stays unadmitted, so a packet that gives only that
+  form leaves its session with the read-only comparison.
+- **Inputs read:** `PMD-20260915-008`, `PMD-20260929-003`,
+  `PMD-20261003-003`, `PMD-20261127-001`, `workspace://SOT.md`, the
+  resolver `workspace://project-manager/scripts/project-tasking.sh` and
+  `workspace://project-manager/outbox/tasking/README.md`, the launcher
+  `workspace://project-manager/scripts/owner-auto.sh`,
+  `workspace://project-manager/templates/owner-return.md`, the component
+  card, and, as wording precedent, the closed `PMR-065` and `PMR-118`
+  sections of `component://security-reviewer/` and the `PMR-066` section of
+  `component://provenance-review/`. All reads were read-only, and no parent
+  or sibling script or Git command was run. No sibling research or analysis
+  was consumed, so `cross-repo-collaboration` did not apply.
+- **Validation boundary:** Beyond the per-request results above, the full
+  suite over a package-free export of `aa173c7` passed 491 and failed 1, the
+  generated-index check, as expected because the export omits `models/` and
+  the real `THREAT-MODELS.md`. The real-repository full suite and
+  `bash ./scripts/update-index.sh --check` were not run, because they read
+  model packages, which this maintenance-only session must not inspect. The
+  publication gate was not run, because nothing was pushed. The content of
+  `SELF`, validated before it was committed, gives
+  `bash ./tests/validate-agent.sh --agents-only`: 406 passed, 0 failed;
+  `git diff --check`: passed; and the package-free full suite: 491 passed,
+  1 failed (the same expected index check).
+- **Backup state:** `origin/main` remains
+  `21d8cc2eb265ea2a7194d2ba48dbe5f46fe91b49` as last fetched. `a68bfe2`,
+  `aa173c7`, and this return commit are local only; no fetch, push, remote,
+  branch, or tag change was performed. `origin` is public, so pushing them
+  publishes them, which remains the responsible human's decision through
+  the gate (`PMD-20261127-001` item 5).
+- **Active-session state:** This session is the sole component writer and
+  has no child or background process. It ends when its Copilot process
+  exits.
+- **Reservation:** The session took no lock of its own. The launcher holds
+  the component writer reservation and a shared global maintenance
+  reservation while this session runs, and releases both when it exits; no
+  reservation remains after that.
+- **Explicit exclusions preserved:** No `models/TM-*` package was
+  inspected, resumed, or modified, including paused `TM-20260911-001`. No
+  `THREAT-MODELS.md`, `THREAT-MODEL-RUN-COMPARISON-20260906.md`,
+  `RESEARCH-SOURCES.md`, script, template, queue, outbox, hidden-owner or
+  specialist profile, target, sibling, or parent file changed. No engagement
+  started and no other request was performed. No push, visibility change,
+  risk disposition, acceptance, publication, release, or other human gate
+  changed.
 
 ## Current TM run: paused
 
