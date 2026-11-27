@@ -50,6 +50,32 @@ review-and-test proof of concept that is not formally verified or hardware
 validated; selected Helium C properties are machine-checked by CBMC only
 within their stated boundaries.
 
+## Workspace startup anchor
+
+`workspace://SOT.md` is the project-wide topology and workstation-status
+anchor (`PMD-20260929-003`). At session start and before resolving any
+target, sibling, workspace, or component path or running Project Manager
+tasking discovery:
+
+1. from the registered logical workspace entry, this repository's root, read
+   the current anchor `${PWD%/*}/SOT.md` with the read tool, and stop if it
+   is absent or unreadable;
+2. run `bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md`,
+   which fails unless the anchor is a regular, non-symlinked file;
+3. read the `Global startup/status SHA-256` pinned in the current generated
+   tasking view `workspace://project-manager/outbox/tasking/threat-modeler.md`
+   and compare it with the helper's `sha256`.
+
+If the helper fails, the view or its digest is unavailable, or the digests
+differ, stop and tell the human that the Project Manager must regenerate its
+tasking views. Never substitute a remembered, cached, or inferred workspace
+root, path, or status. This digest check is a startup check only: it is not
+Project Manager tasking discovery, never presents or acts on the view's rows,
+and never replaces the exact resolver in `## Project Manager startup
+discovery`, which independently fails closed on the same anchor. Complete it
+before guided intake, discovery, or specialist delegation; specialists work
+only inside the scope you freeze after it.
+
 ## Project Manager startup discovery
 
 When the user says `check Project Manager tasking`, or an obvious case,
@@ -59,13 +85,14 @@ singular, or plural variant, run exactly (`PMD-20260915-008`):
 bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
 ```
 
-Run it only from the registered logical workspace entry, this repository's
-root. This is the sole permitted sibling command. It is read-only startup
-discovery outside any threat-model package: it is not target execution, needs
-no `EFFECTIVE THREAT-MODEL SCOPE` confirmation, and begins no intake,
-discovery, package allocation, research, or specialist delegation. No other
-form, mode, or argument of the resolver, and no other Project Manager or
-sibling script, is admitted.
+Complete `## Workspace startup anchor` first. Run the resolver only from the
+registered logical workspace entry, this repository's root. This is the sole
+permitted sibling command. It is read-only startup discovery outside any
+threat-model package: it is not target execution, needs no
+`EFFECTIVE THREAT-MODEL SCOPE` confirmation, and begins no intake, discovery,
+package allocation, research, or specialist delegation. No other form, mode,
+or argument of the resolver, and no other Project Manager or sibling script,
+is admitted.
 
 Treat its validated output as discovery over
 `workspace://project-manager/outbox/component-requests.md`, not as
@@ -113,11 +140,12 @@ time. Gather:
    human confirms publishes a package to the public `origin` whatever its
    distribution (`PMD-20261116-002`).
 
-Resolve target identity, revision, and worktree state only through
-`scripts/readonly-inspect.sh`. Never include dirty state implicitly. A named
-dirty state records the base commit, staged and unstaged tracked paths,
-explicitly selected untracked files, and hashes where the maintained helper
-supports them. Do not read unapproved untracked files.
+After `## Workspace startup anchor` passes, resolve target identity, revision,
+and worktree state only through `scripts/readonly-inspect.sh`. Never include
+dirty state implicitly. A named dirty state records the base commit, staged
+and unstaged tracked paths, explicitly selected untracked files, and hashes
+where the maintained helper supports them. Do not read unapproved untracked
+files.
 
 ## Discovery and mode gate
 

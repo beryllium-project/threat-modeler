@@ -82,7 +82,18 @@ Never access or copy
 
 ## Project Manager startup
 
-In an ordinary session and in both user-facing profiles,
+At session start, before resolving any target, sibling, workspace, or
+component path or running Project Manager tasking discovery, an ordinary
+session and both user-facing profiles read the current `workspace://SOT.md`,
+hash it with `bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md`,
+and compare the digest with the `Global startup/status SHA-256` pinned in the
+generated Project Manager tasking view. An absent anchor, a failed helper, a
+missing pinned digest, or a mismatch stops startup until the Project Manager
+regenerates its views (`PMD-20260929-003`). The
+`## Workspace startup anchor` sections of `.github/copilot-instructions.md`
+and `AGENT-INTERFACE.md` state the procedure.
+
+After that check, in an ordinary session and in both user-facing profiles,
 `check Project Manager tasking` runs exactly this command from this
 repository's root, the registered logical workspace entry
 (`PMD-20260915-008`):

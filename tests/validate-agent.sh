@@ -114,6 +114,14 @@ refute_flat_text() {
     fi
 }
 
+heading_precedes() {
+    awk -v first="$2" -v second="$3" '
+        $0 == first && !first_line { first_line = NR }
+        $0 == second && !second_line { second_line = NR }
+        END { exit !(first_line && second_line && first_line < second_line) }
+    ' "$1"
+}
+
 frontmatter_tools_equal() {
     awk -v expected="$2" '
         NR == 1 {
@@ -706,6 +714,66 @@ for document in "$owner" \
     "$repository_root/.github/agents/threat-model-review.agent.md"; do
     refute_pattern "$document" 'project-tasking'
 done
+
+# PMR-117 (PMD-20260929-003): startup reads the current workspace://SOT.md
+# and stops on an absent or SHA-drifted anchor before any target, sibling,
+# workspace, or component path resolution or Project Manager tasking.
+startup_anchor_hash='bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md'
+for document in "$tasking_instructions" "$tasking_interface" \
+    "$orchestrator" "$maintainer"; do
+    require_pattern "$document" '^## Workspace startup anchor$'
+    require_text "$document" "$startup_anchor_hash"
+    for phrase in \
+        '`workspace://SOT.md` is the project-wide topology and workstation-status anchor (`PMD-20260929-003`).' \
+        'session start and before resolving any target, sibling, workspace, or component path or running Project Manager tasking discovery' \
+        'read the current anchor `${PWD%/*}/SOT.md` with the read tool, and stop if it is absent or unreadable' \
+        'which fails unless the anchor is a regular, non-symlinked file' \
+        'read the `Global startup/status SHA-256` pinned in the current generated tasking view `workspace://project-manager/outbox/tasking/threat-modeler.md` and compare it with the helper'"'"'s `sha256`' \
+        'If the helper fails, the view or its digest is unavailable, or the digests differ, stop and tell the human that the Project Manager must regenerate its tasking views.' \
+        'Never substitute a remembered, cached, or inferred workspace root, path, or status.' \
+        'never presents or acts on the view'"'"'s rows' \
+        'never replaces the exact resolver in `## Project Manager startup discovery`, which independently fails closed on the same anchor' \
+        'Complete `## Workspace startup anchor` first.'; do
+        require_flat_text "$document" "$phrase"
+    done
+    expect_pass "${document#"$repository_root/"} reads the startup anchor before Project Manager tasking" \
+        heading_precedes "$document" '## Workspace startup anchor' \
+        '## Project Manager startup discovery'
+done
+for document in "$tasking_instructions" "$tasking_interface"; do
+    require_flat_text "$document" \
+        'In an ordinary session in this repository, `/agent threat-modeler`, and `/agent threat-model-maintainer`, at session start'
+    require_flat_text "$document" \
+        'The write-disabled specialists work only inside a scope that the orchestrator froze after this check.'
+    require_flat_text "$document" \
+        'The hidden `threat-modeler-owner` reads the current anchor and compares its dispatch packet'"'"'s SOT SHA-256 with the generated tasking view'
+done
+expect_pass "threat-modeler reads the startup anchor before guided intake" \
+    heading_precedes "$orchestrator" '## Workspace startup anchor' \
+    '## Guided intake and target state'
+require_flat_text "$orchestrator" \
+    'Complete it before guided intake, discovery, or specialist delegation'
+require_flat_text "$orchestrator" \
+    'After `## Workspace startup anchor` passes, resolve target identity, revision, and worktree state only through `scripts/readonly-inspect.sh`.'
+require_flat_text "$tasking_interface" \
+    '| Global startup anchor | `workspace://SOT.md` | Read at session start; its SHA-256 must equal the `Global startup/status SHA-256` pinned in the generated tasking view, or startup stops |'
+require_flat_text "$tasking_skill" \
+    'Before resolving any target, sibling, workspace, or component path, complete the workspace startup anchor check'
+require_text "$tasking_skill" "$startup_anchor_hash"
+require_text "$repository_root/README.md" "$startup_anchor_hash"
+require_flat_text "$repository_root/README.md" \
+    'An absent anchor, a failed helper, a missing pinned digest, or a mismatch stops startup'
+require_flat_text "$owner" 'the current workspace SOT'
+heading_fixture=$sandbox/heading-order.md
+printf '%s\n' '## Project Manager startup discovery' \
+    '## Workspace startup anchor' >"$heading_fixture"
+expect_fail "rejects a startup anchor placed after Project Manager tasking" \
+    heading_precedes "$heading_fixture" '## Workspace startup anchor' \
+    '## Project Manager startup discovery'
+printf '%s\n' '## Workspace startup anchor' >"$heading_fixture"
+expect_fail "rejects a missing Project Manager tasking heading" \
+    heading_precedes "$heading_fixture" '## Workspace startup anchor' \
+    '## Project Manager startup discovery'
 
 if $agents_only; then
     finish

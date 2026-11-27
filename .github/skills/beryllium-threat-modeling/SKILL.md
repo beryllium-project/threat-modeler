@@ -92,6 +92,16 @@ an allocated identifier.
 Planning happens in conversation. Do not allocate a package, delegate, perform
 public research, or begin substantive analysis.
 
+Before resolving any target, sibling, workspace, or component path, complete
+the workspace startup anchor check in `## Workspace startup anchor` of
+`.github/copilot-instructions.md`: read the current `workspace://SOT.md`, hash
+it with `bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md`, and
+compare the digest with the `Global startup/status SHA-256` pinned in
+`workspace://project-manager/outbox/tasking/threat-modeler.md`. If the anchor
+is absent, the helper fails, the pinned digest is unavailable, or the digests
+differ, stop and tell the human that the Project Manager must regenerate its
+tasking views.
+
 Use `ask_user` for unresolved items, one focused question at a time:
 
 1. **Target:** one registered component or `Project-wide registered

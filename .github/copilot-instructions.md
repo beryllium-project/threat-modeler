@@ -103,6 +103,36 @@ vocabularies. It cannot push, fetch, mutate branches, tags or remotes, rewrite
 history, run another repository helper, or modify anything outside this
 repository.
 
+## Workspace startup anchor
+
+`workspace://SOT.md` is the project-wide topology and workstation-status
+anchor (`PMD-20260929-003`). In an ordinary session in this repository,
+`/agent threat-modeler`, and `/agent threat-model-maintainer`, at session
+start and before resolving any target, sibling, workspace, or component path
+or running Project Manager tasking discovery:
+
+1. from the registered logical workspace entry, this repository's root, read
+   the current anchor `${PWD%/*}/SOT.md` with the read tool, and stop if it
+   is absent or unreadable;
+2. run `bash ./scripts/readonly-inspect.sh hash-file workspace SOT.md`,
+   which fails unless the anchor is a regular, non-symlinked file;
+3. read the `Global startup/status SHA-256` pinned in the current generated
+   tasking view `workspace://project-manager/outbox/tasking/threat-modeler.md`
+   and compare it with the helper's `sha256`.
+
+If the helper fails, the view or its digest is unavailable, or the digests
+differ, stop and tell the human that the Project Manager must regenerate its
+tasking views. Never substitute a remembered, cached, or inferred workspace
+root, path, or status. This digest check is a startup check only: it is not
+Project Manager tasking discovery, never presents or acts on the view's rows,
+and never replaces the exact resolver in `## Project Manager startup
+discovery`, which independently fails closed on the same anchor.
+
+The write-disabled specialists work only inside a scope that the orchestrator
+froze after this check. The hidden `threat-modeler-owner` reads the current
+anchor and compares its dispatch packet's SOT SHA-256 with the generated
+tasking view, as its profile states.
+
 ## Project Manager startup discovery
 
 In an ordinary session in this repository, `/agent threat-modeler`, and
@@ -115,12 +145,13 @@ registered logical workspace entry, this repository's root
 bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
 ```
 
-This is the sole permitted sibling command. It is read-only startup discovery
-outside any threat-model package: it is not target execution, needs no
-`EFFECTIVE THREAT-MODEL SCOPE` confirmation, and starts no engagement. No
-other form, mode, or argument of the resolver, and no other Project Manager or
-sibling script, is admitted. The hidden `threat-modeler-owner` and the
-write-disabled specialists never run it.
+Complete `## Workspace startup anchor` first. This is the sole permitted
+sibling command. It is read-only startup discovery outside any threat-model
+package: it is not target execution, needs no `EFFECTIVE THREAT-MODEL SCOPE`
+confirmation, and starts no engagement. No other form, mode, or argument of
+the resolver, and no other Project Manager or sibling script, is admitted.
+The hidden `threat-modeler-owner` and the write-disabled specialists never
+run it.
 
 Treat its validated output as discovery over
 `workspace://project-manager/outbox/component-requests.md`, not as
