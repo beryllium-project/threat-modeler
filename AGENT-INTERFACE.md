@@ -175,6 +175,7 @@ its confirmed model configuration.
 | Input | Locator form | Authority and handling |
 | --- | --- | --- |
 | Parent coordination | `workspace://...` | Read-only; identifies registered topology and current coordination state |
+| Project Manager tasking | `workspace://project-manager/outbox/tasking/threat-modeler.md` | Read-only startup discovery; rows are presented only from the exact resolver's validated output and are not authorization |
 | Registered component | `component://<name>/...` | Read-only; exact revision or explicitly approved named dirty state |
 | Completed PRV package | `component://provenance-review/reviews/PRV-*/...` | Read-only provenance evidence; do not re-derive attribution without need |
 | Completed AWB package | `component://analysis-workbook/sessions/AWB-*/...` | Read-only analytical evidence; not a decision or approval |
@@ -216,6 +217,10 @@ Target execution is prohibited. The orchestrator execute allowlist is exactly:
 - `scripts/validate-threat-model.sh`;
 - `tests/validate-agent.sh`.
 
+Beyond that allowlist, the orchestrator may run only the exact read-only
+Project Manager tasking resolver in `## Project Manager startup discovery`,
+the single permitted sibling command.
+
 There is no direct Git, arbitrary shell, target command, package manager,
 interpreter, or network-client escape hatch for the threat-modeler
 orchestrator. Public network research uses only the web tool. The
@@ -228,13 +233,50 @@ run the two publication-gate commands in `## Publication gate` over this
 repository, and it pushes only after the gate passes. It must inspect the
 complete intended diff, preserve unrelated changes, avoid secrets, run
 relevant validation, and verify the remote push. It never executes target or
-sibling content and never uses Git against their worktrees or metadata.
+sibling content other than the exact Project Manager tasking resolver, and
+never uses Git against their worktrees or metadata.
 
 The hidden owner is more restricted than the maintainer. It operates only on
 one exact PMR, may run only `tests/validate-agent.sh` as a maintained
 executable, and may create local validated work and return commits only. It
 always returns the structured `OWNER_AGENT_RESPONSE_V1`, records the matching
 durable result in `HANDOFF.md`, and never pushes.
+
+## Project Manager startup discovery
+
+In an ordinary session in this repository, `/agent threat-modeler`, and
+`/agent threat-model-maintainer`, `check Project Manager tasking` and obvious
+case, singular, or plural variants mean: run exactly this command from the
+registered logical workspace entry, this repository's root
+(`PMD-20260915-008`):
+
+```sh
+bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
+```
+
+This is the sole permitted sibling command. It is read-only startup discovery
+outside any threat-model package: it is not target execution, needs no
+`EFFECTIVE THREAT-MODEL SCOPE` confirmation, and starts no engagement. No
+other form, mode, or argument of the resolver, and no other Project Manager or
+sibling script, is admitted. The hidden `threat-modeler-owner` and the
+write-disabled specialists never run it; the owner compares its dispatch
+packet with the generated tasking view by reading.
+
+Treat its validated output as discovery over
+`workspace://project-manager/outbox/component-requests.md`, not as
+authorization. Present every returned row with its `Assigned to` value; a row
+assigned to another component is cross-named coordination, not work for this
+component. When more than one row is open, ask the human which request to
+perform before beginning owner work. Repository maintenance belongs to
+`/agent threat-model-maintainer` and threat-modeling engagements to
+`/agent threat-modeler`, each under its own gates; a request alone never
+resumes a paused run.
+
+If the resolver path is absent or validation fails, stop and tell the human
+to relaunch from the registered logical workspace entry or repair Project
+Manager tasking. Never search session history, a task/todo database,
+background agents, prior chat, or memory as a fallback, and never infer a PMR
+from those sources.
 
 ## Publication gate
 

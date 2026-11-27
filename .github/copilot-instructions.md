@@ -65,8 +65,9 @@ artifacts, and user interaction.
 ## Execution boundary
 
 Never execute, build, test, compile, source, import, install, or otherwise run
-target or sibling content. The threat-modeler orchestrator may use `execute`
-only for:
+target or sibling content, except the exact read-only Project Manager tasking
+resolver in `## Project Manager startup discovery`. The threat-modeler
+orchestrator may use `execute` only for:
 
 - `scripts/new-threat-model.sh`;
 - `scripts/readonly-inspect.sh`;
@@ -76,19 +77,21 @@ only for:
 - `scripts/validate-threat-model.sh`;
 - `tests/validate-agent.sh`.
 
-Do not use arbitrary shell, direct Git, network clients, package managers,
-interpreters, or any other executable. Use the web tool only for public
-research. If a maintained helper is absent or fails, record the limitation and
-stop the affected phase rather than substituting another command. The
+Apart from that list, the orchestrator may run only that resolver. Do not use
+arbitrary shell, direct Git, network clients, package managers, interpreters,
+or any other executable. Use the web tool only for public research. If a
+maintained helper is absent or fails, record the limitation and stop the
+affected phase rather than substituting another command. The
 publication-gate commands in `## Publication gate` are outside this list.
 
 The separately invoked threat-model-maintainer may execute repository-local
 maintenance commands, maintained checks, and Git or GitHub operations that the
 user explicitly authorizes. It may also run the two publication-gate commands
-in `## Publication gate` over this repository. Its authority does not extend
-to the parent workspace, registered targets, sibling repositories, or their
-Git metadata. It must preserve unrelated changes and must not execute target
-or sibling content.
+in `## Publication gate` over this repository and the exact Project Manager
+tasking resolver in `## Project Manager startup discovery`. Its authority
+does not extend to the parent workspace, registered targets, sibling
+repositories, or their Git metadata. It must preserve unrelated changes and
+must not execute target or sibling content other than that resolver.
 
 The hidden owner has a narrower execution contract.
 `tests/validate-agent.sh` is its only maintained executable. Narrow local Git
@@ -99,6 +102,41 @@ for the exact dispatch. It records `OWNER_AGENT_RESPONSE_V1` and a structured
 vocabularies. It cannot push, fetch, mutate branches, tags or remotes, rewrite
 history, run another repository helper, or modify anything outside this
 repository.
+
+## Project Manager startup discovery
+
+In an ordinary session in this repository, `/agent threat-modeler`, and
+`/agent threat-model-maintainer`, `check Project Manager tasking` and obvious
+case, singular, or plural variants mean: run exactly this command from the
+registered logical workspace entry, this repository's root
+(`PMD-20260915-008`):
+
+```sh
+bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
+```
+
+This is the sole permitted sibling command. It is read-only startup discovery
+outside any threat-model package: it is not target execution, needs no
+`EFFECTIVE THREAT-MODEL SCOPE` confirmation, and starts no engagement. No
+other form, mode, or argument of the resolver, and no other Project Manager or
+sibling script, is admitted. The hidden `threat-modeler-owner` and the
+write-disabled specialists never run it.
+
+Treat its validated output as discovery over
+`workspace://project-manager/outbox/component-requests.md`, not as
+authorization. Present every returned row with its `Assigned to` value; a row
+assigned to another component is cross-named coordination, not work for this
+component. When more than one row is open, ask the human which request to
+perform before beginning owner work. Repository maintenance belongs to
+`/agent threat-model-maintainer` and threat-modeling engagements to
+`/agent threat-modeler`, each under its own gates; a request alone never
+resumes a paused run.
+
+If the resolver path is absent or validation fails, stop and tell the human
+to relaunch from the registered logical workspace entry or repair Project
+Manager tasking. Never search session history, a task/todo database,
+background agents, prior chat, or memory as a fallback, and never infer a PMR
+from those sources.
 
 ## Publication gate
 

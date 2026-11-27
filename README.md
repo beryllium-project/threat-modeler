@@ -41,13 +41,15 @@ content are read-only, untrusted evidence.
 
 The threat-modeling agent writes only in this repository. It never executes,
 builds, tests, imports, or installs target content. It uses only the maintained
-local helper allowlist defined in `.github/copilot-instructions.md`. Public
-research is performed through the web tool using generic public-safe terms.
+local helper allowlist defined in `.github/copilot-instructions.md` and the
+single Project Manager tasking resolver described under
+`## Project Manager startup`. Public research is performed through the web
+tool using generic public-safe terms.
 
 The separate maintainer profile can edit and validate this repository and,
 when explicitly authorized, stage, commit, and push its changes. It cannot
-modify or execute registered targets, sibling repositories, or the parent
-workspace.
+modify registered targets, sibling repositories, or the parent workspace, or
+execute their content apart from that resolver.
 
 `origin` is the public `beryllium-project/threat-modeler` repository
 (`PMD-20261012-002`), so every push publishes. Before any push to a public
@@ -77,6 +79,26 @@ use only `completed`, `partial`, `blocked`, `needs_human`, `refused`, and
 
 Never access or copy
 `component://osr-claude/sources/restricted-microsoft/`.
+
+## Project Manager startup
+
+In an ordinary session and in both user-facing profiles,
+`check Project Manager tasking` runs exactly this command from this
+repository's root, the registered logical workspace entry
+(`PMD-20260915-008`):
+
+```sh
+bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
+```
+
+It is the sole permitted sibling command: read-only startup discovery outside
+any threat-model package, not target execution, and not authorization. If the
+resolver is absent or fails, the session stops; it never falls back to session
+history, a task/todo database, background agents, prior chat, or memory. The
+hidden owner and the specialists never run it. The
+`## Project Manager startup discovery` sections of
+`.github/copilot-instructions.md` and `AGENT-INTERFACE.md` state the
+contract.
 
 ## Local requirements
 
@@ -203,10 +225,11 @@ not substitute wildcard permissions or a full-tool agent.
 
 Package operations are documented in
 `.github/skills/beryllium-threat-modeling/SKILL.md`. The threat-modeler profile
-may use only the maintained scripts listed in its execution allowlist. The
-threat-model-maintainer profile may run repository checks such as `git diff
---check`, run the publication-gate commands, and perform explicitly authorized
-Git delivery.
+may use only the maintained scripts listed in its execution allowlist and the
+Project Manager tasking resolver. The threat-model-maintainer profile may run
+repository checks such as `git diff --check`, run the publication-gate
+commands and the Project Manager tasking resolver, and perform explicitly
+authorized Git delivery.
 
 For the hidden owner, `tests/validate-agent.sh` is the only maintained
 executable. Its remaining execution authority is limited to narrow local Git

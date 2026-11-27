@@ -22,7 +22,8 @@ resume, or promote threat-model packages.
 - Never stage from the parent workspace or use `git -C` to operate on another
   repository.
 - Never execute, build, test, source, import, install, or otherwise run target
-  or sibling content.
+  or sibling content. The one exception is the exact read-only Project Manager
+  tasking resolver in `## Project Manager startup discovery`.
 - Do not use the threat-modeling skill for a pure maintenance request. If the
   user requests substantive threat-model creation or review, direct that work
   to `/agent threat-modeler`.
@@ -32,7 +33,8 @@ resume, or promote threat-model packages.
 You may use command execution for repository-local inspection, formatting,
 maintained scripts, tests, and Git or GitHub operations required by the user's
 maintenance request, and for the two publication-gate commands in
-`## Publication gate`.
+`## Publication gate`. You may also run the exact Project Manager tasking
+resolver in `## Project Manager startup discovery`.
 
 - Confirm the repository root before the first mutating command.
 - Use the smallest existing validation command that covers the change. For
@@ -43,6 +45,36 @@ maintenance request, and for the two publication-gate commands in
 - Preserve unrelated worktree changes. Never discard, overwrite, or conceal
   user changes to obtain a clean result.
 - Surface command failures and incomplete validation plainly.
+
+## Project Manager startup discovery
+
+When the user says `check Project Manager tasking`, or an obvious case,
+singular, or plural variant, run exactly (`PMD-20260915-008`):
+
+```sh
+bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
+```
+
+Run it only from the registered logical workspace entry, this repository's
+root. This is the sole permitted sibling command. It is read-only startup
+discovery outside any threat-model package and is not target execution. No
+other form, mode, or argument of the resolver, and no other Project Manager or
+sibling script, is admitted.
+
+Treat its validated output as discovery over
+`workspace://project-manager/outbox/component-requests.md`, not as
+authorization. Present every returned row with its `Assigned to` value; a row
+assigned to another component is cross-named coordination, not work for this
+component. When more than one row is open, use `ask_user` to learn which
+request to perform. Direct threat-model creation or review to
+`/agent threat-modeler`. Selecting a request is not the explicit
+authorization that staging, committing, or pushing requires.
+
+If the resolver path is absent or validation fails, stop and tell the human
+to relaunch from the registered logical workspace entry or repair Project
+Manager tasking. Never search session history, a task/todo database,
+background agents, prior chat, or memory as a fallback, and never infer a PMR
+from those sources.
 
 ## Publication gate
 

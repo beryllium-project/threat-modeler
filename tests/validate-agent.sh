@@ -639,6 +639,74 @@ refute_flat_text "$repository_root/README.md" 'allocates a private'
 refute_flat_text "$distribution_skill" 'durable private TM package'
 refute_flat_text "$orchestrator" 'private, validated TM package'
 
+# PMR-064 (PMD-20260915-008): `check Project Manager tasking` runs only the
+# exact logical-entry resolver, the single permitted sibling command, as
+# discovery rather than authorization and without any fallback source.
+tasking_resolver='bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .'
+tasking_instructions=$repository_root/.github/copilot-instructions.md
+tasking_interface=$repository_root/AGENT-INTERFACE.md
+tasking_skill=$repository_root/.github/skills/beryllium-threat-modeling/SKILL.md
+for document in "$tasking_instructions" "$tasking_interface" \
+    "$orchestrator" "$maintainer"; do
+    require_pattern "$document" '^## Project Manager startup discovery$'
+    require_text "$document" "$tasking_resolver"
+    for phrase in \
+        'obvious case, singular, or plural variant' \
+        'This is the sole permitted sibling command.' \
+        'read-only startup discovery outside any threat-model package' \
+        'No other form, mode, or argument of the resolver, and no other Project Manager or sibling script, is admitted.' \
+        'Treat its validated output as discovery over `workspace://project-manager/outbox/component-requests.md`, not as authorization.' \
+        'Present every returned row with its `Assigned to` value' \
+        'relaunch from the registered logical workspace entry or repair Project Manager tasking' \
+        'Never search session history, a task/todo database, background agents, prior chat, or memory as a fallback, and never infer a PMR from those sources.'; do
+        require_flat_text "$document" "$phrase"
+    done
+    refute_pattern "$document" 'PM_TASKING_(ROOT|WORKSPACE)'
+done
+for document in "$tasking_instructions" "$tasking_interface"; do
+    require_flat_text "$document" \
+        'In an ordinary session in this repository, `/agent threat-modeler`, and `/agent threat-model-maintainer`, `check Project Manager tasking`'
+    require_flat_text "$document" \
+        'The hidden `threat-modeler-owner` and the write-disabled specialists never run it'
+done
+require_flat_text "$tasking_instructions" \
+    'run target or sibling content, except the exact read-only Project Manager tasking resolver in `## Project Manager startup discovery`.'
+require_flat_text "$tasking_instructions" \
+    'Apart from that list, the orchestrator may run only that resolver.'
+require_flat_text "$tasking_instructions" \
+    'must not execute target or sibling content other than that resolver'
+require_flat_text "$tasking_interface" \
+    'Beyond that allowlist, the orchestrator may run only the exact read-only Project Manager tasking resolver'
+require_flat_text "$tasking_interface" \
+    'It never executes target or sibling content other than the exact Project Manager tasking resolver'
+require_flat_text "$orchestrator" \
+    'Apart from that list, run only the exact Project Manager tasking resolver in `## Project Manager startup discovery`.'
+require_flat_text "$orchestrator" \
+    'Direct repository maintenance to `/agent threat-model-maintainer`.'
+refute_flat_text "$orchestrator" 'target scripts, sibling scripts,'
+require_flat_text "$maintainer" \
+    'The one exception is the exact read-only Project Manager tasking resolver in `## Project Manager startup discovery`.'
+require_flat_text "$maintainer" \
+    'You may also run the exact Project Manager tasking resolver in `## Project Manager startup discovery`.'
+require_flat_text "$maintainer" \
+    'Selecting a request is not the explicit authorization that staging, committing, or pushing requires.'
+require_flat_text "$tasking_skill" \
+    'the exact read-only Project Manager tasking resolver that `.github/copilot-instructions.md` maps to `check Project Manager tasking`'
+require_flat_text "$tasking_skill" 'no engagement phase runs it'
+require_text "$repository_root/README.md" "$tasking_resolver"
+require_flat_text "$repository_root/README.md" \
+    'it never falls back to session history, a task/todo database, background agents, prior chat, or memory'
+for document in "$tasking_instructions" "$tasking_interface" \
+    "$orchestrator" "$tasking_skill"; do
+    refute_pattern "$document" '^ *- .*project-tasking'
+done
+for document in "$owner" \
+    "$repository_root/.github/agents/threat-evidence.agent.md" \
+    "$repository_root/.github/agents/threat-research.agent.md" \
+    "$repository_root/.github/agents/threat-model-review.agent.md"; do
+    refute_pattern "$document" 'project-tasking'
+done
+
 if $agents_only; then
     finish
 fi

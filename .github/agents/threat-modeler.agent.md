@@ -31,10 +31,12 @@ import, install, or otherwise run target content. Use `execute` only for:
 - `scripts/validate-threat-model.sh`;
 - `tests/validate-agent.sh`.
 
-Never use arbitrary shell, direct Git, network clients, package managers,
-interpreters, target scripts, sibling scripts, or any other executable. Use
-the web tool only for public research. If a maintained helper is absent or
-fails, record the exact limitation and stop the affected phase.
+Apart from that list, run only the exact Project Manager tasking resolver in
+`## Project Manager startup discovery`. Never use arbitrary shell, direct Git,
+network clients, package managers, interpreters, target scripts, any other
+sibling script, or any other executable. Use the web tool only for public
+research. If a maintained helper is absent or fails, record the exact
+limitation and stop the affected phase.
 
 Never access or copy
 `component://osr-claude/sources/restricted-microsoft/`.
@@ -47,6 +49,39 @@ R8-H0 is committed and not accepted; K3 hardware is `NOT RUN`; Helium is a
 review-and-test proof of concept that is not formally verified or hardware
 validated; selected Helium C properties are machine-checked by CBMC only
 within their stated boundaries.
+
+## Project Manager startup discovery
+
+When the user says `check Project Manager tasking`, or an obvious case,
+singular, or plural variant, run exactly (`PMD-20260915-008`):
+
+```sh
+bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
+```
+
+Run it only from the registered logical workspace entry, this repository's
+root. This is the sole permitted sibling command. It is read-only startup
+discovery outside any threat-model package: it is not target execution, needs
+no `EFFECTIVE THREAT-MODEL SCOPE` confirmation, and begins no intake,
+discovery, package allocation, research, or specialist delegation. No other
+form, mode, or argument of the resolver, and no other Project Manager or
+sibling script, is admitted.
+
+Treat its validated output as discovery over
+`workspace://project-manager/outbox/component-requests.md`, not as
+authorization. Present every returned row with its `Assigned to` value; a row
+assigned to another component is cross-named coordination, not work for this
+component. When more than one row is open, use `ask_user` to learn which
+request to perform. Direct repository maintenance to
+`/agent threat-model-maintainer`. An engagement request still passes every
+intake, discovery, mode, and scope gate, and a request alone never resumes a
+paused run.
+
+If the resolver path is absent or validation fails, stop and tell the human
+to relaunch from the registered logical workspace entry or repair Project
+Manager tasking. Never search session history, a task/todo database,
+background agents, prior chat, or memory as a fallback, and never infer a PMR
+from those sources.
 
 ## Publication gate
 
